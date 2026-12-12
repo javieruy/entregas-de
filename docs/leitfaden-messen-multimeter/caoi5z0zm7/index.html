@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- PÁGINA DE ENTREGA DE UN ORDER BUMP (Rita, 2026-12-10). Una página por guía, solo para quien la compra: no toca el hub del producto principal.
+     La arma armar_entrega_bumps.py desde idiomas/<xx>/textos/ y ui.json. Estilo y paleta = hub del upsell 1 (fábrica 2026-11-18-esquemas-electronicos).
+     Sin OTO, sin contactos, noindex. Descarga primero (memoria/descarga-primero-en-el-hub.md). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dein Zugang · Visueller Leitfaden: Messen mit dem Multimeter – vom Schaltplan zur Platine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FAF8F5; --dark:#24282F; --alt:#F2F3F7; --ink:#222329; --soft:#686B71; --accent:#2A77BF; --accent-dark:#1F5C95; --gold:#F6CC73; --green:#20835A; --line:rgba(34,35,41,.16); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  h1, h2, h3 { font-family:Montserrat,Inter,sans-serif; font-weight:600; line-height:1.22; margin:0; font-feature-settings:"locl" 0; } /* sin las formas búlgaras cursivas: igual que las tapas y los PDF */
+  img { display:block; max-width:100%; height:auto; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  .hero { background:var(--dark); color:#fff; text-align:center; padding:40px 0 72px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--green); padding:6px 14px; border-radius:99px; }
+  .hero h1 { font-size:clamp(22px,5vw,32px); margin:18px auto 12px; max-width:720px; }
+  .hero p { color:#D9DBE0; font-size:17px; margin:0 auto; max-width:600px; }
+  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+  .stats span { border:1px solid rgba(246,204,115,.6); color:var(--gold); border-radius:99px; padding:6px 14px; font-weight:700; font-size:15px; }
+  .core { background:#fff; border:2px solid var(--accent); border-radius:18px; margin:-44px 0 36px; overflow:hidden; box-shadow:0 16px 36px rgba(0,0,0,.10); }
+  .core .tapa { background:var(--alt); padding:22px; }
+  .core .tapa img { margin:0 auto; max-width:300px; width:100%; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+  .core .cuerpo { padding:20px 18px 22px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .core h2 { font-size:clamp(20px,4vw,26px); margin-bottom:8px; }
+  .core p { color:var(--soft); margin:0 0 16px; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 20px; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:18px; text-decoration:none; box-shadow:0 4px 0 var(--accent-dark); }
+  .btn:hover, .btn:focus-visible { background:var(--accent-dark); }
+  .abrir { display:block; text-align:center; margin-top:12px; font-size:15px; font-weight:600; color:var(--accent); text-decoration:none; }
+  .meta { display:block; text-align:center; margin-top:6px; font-size:13px; color:var(--soft); }
+  .sec { margin:0 0 36px; }
+  .sec > h2 { font-size:clamp(20px,4vw,26px); margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start; }
+  .card img { border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.14); }
+  .card .n { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .card h3 { font-size:17px; margin:4px 0 6px; }
+  .card p { color:var(--soft); font-size:15px; margin:0; }
+  .card .acciones { grid-column:1 / -1; }
+  .card .btn { min-height:50px; font-size:17px; }
+  .pasos { list-style:none; counter-reset:p; margin:0; padding:0; display:grid; gap:10px; }
+  .pasos li { counter-increment:p; position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; }
+  .pasos li::before { content:counter(p); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .nota { background:var(--alt); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .nota h3 { font-size:17px; margin-bottom:6px; }
+  .nota p { margin:0; color:var(--soft); }
+  .nota .ver { display:inline-block; margin-top:10px; font-size:13px; font-weight:700; color:var(--green); }
+  .proximo { background:var(--dark); color:#fff; border-radius:16px; padding:22px 18px; }
+  .proximo h2 { color:var(--gold); font-size:22px; margin-bottom:8px; }
+  .proximo p { margin:0; color:#E6E7EA; }
+  .pie { text-align:center; color:var(--soft); font-size:13px; padding:28px 0 40px; }
+  @media (min-width:700px) {
+    .core { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; }
+    .core .tapa { height:100%; display:flex; align-items:center; }
+    .core .cuerpo { padding:26px; }
+    .grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">✓ Kauf bestätigt</span>
+    <h1>Visueller Leitfaden: Messen mit dem Multimeter – vom Schaltplan zur Platine</h1>
+    <p>Hier ist, was du gekauft hast. Lade es herunter, öffne es am Bildschirm oder drucke es für deinen Arbeitsplatz aus.</p>
+    <div class="stats"><span>19 Seiten</span><span>PDF</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="core">
+    <div class="tapa"><img src="img/tapa.webp" width="600" height="848" alt="Visueller Leitfaden: Messen mit dem Multimeter – vom Schaltplan zur Platine"></div>
+    <div class="cuerpo">
+      <span class="tag">Dein Leitfaden</span>
+      <h2>Visueller Leitfaden: Messen mit dem Multimeter – vom Schaltplan zur Platine</h2>
+      <p>Jede Seite nimmt einen Schaltplanausschnitt wie in den 120 Karten und überträgt ihn auf die Platine: wo jede Messspitze hinkommt, welche Funktion am Drehschalter gilt und welche Zahl erscheinen muss, mit der Rechnung dazu.</p>
+      <a class="btn" href="leitfaden-messen-multimeter.pdf" download="leitfaden-messen-multimeter.pdf">⬇ PDF herunterladen</a>
+      <a class="abrir" href="leitfaden-messen-multimeter.pdf" target="_blank" rel="noopener">Im Browser öffnen →</a>
+      <span class="meta">PDF · 19 Seiten · 0,8 MB</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>So ist jede Seite aufgebaut</h2>
+    <ol class="pasos">
+      <li>Lade das PDF herunter und speichere es auf dem Handy oder dem Computer.</li>
+      <li>Oben die Zeichnung: Schaltplan rechts, Multimeter links mit seiner Anzeige. Darunter die Rechnung, die Schritte, die Tabelle «Du liest / Bedeutung» und der Kasten «Vermeide».</li>
+      <li>Der Leitfaden setzt den Umgang mit dem Multimeter voraus und führt vom Schaltplan zur Zahl. Typische Bauteilwerte stammen aus den Datenblättern: Ist dein Bauteil ein anderes, schau in dessen Datenblatt.</li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="nota"><h3>Speichere diesen Link</h3><p>Über diese Seite kommst du jederzeit an dein Material.</p></div>
+  </section>
+
+  <section class="proximo">
+    <h2>Nächster Schritt</h2>
+    <p>Öffne eine Karte aus dem Buch mit den 120 Karten, die eine Versorgung und mindestens einen Teiler, eine LED oder einen Transistor hat.</p><p>Erstelle ihre Tabelle der Sollwerte wie auf Seite 17: Punkt, Sollwert und Herkunft. Hast du eine Platine mit dieser Schaltung, miss der Reihe nach und notiere daneben, was das Display zeigt.</p><p>Passt die Zahl nicht, geh zur Seite des Themas zurück und suche die Zeile in ihrer Tabelle «Du liest / Bedeutung».</p>
+  </section>
+</main>
+<footer class="pie">©️ Alle Rechte vorbehalten.</footer>
+</body>
+</html>
