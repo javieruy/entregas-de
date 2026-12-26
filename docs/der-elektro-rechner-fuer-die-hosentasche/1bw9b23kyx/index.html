@@ -381,9 +381,7 @@ td.r .art{white-space:normal;display:inline-block;min-width:7em}
     chei(mcb).forEach(function (i) {
       mat.push(['LS-Schalter B' + i + ', 1-polig, 6 kA' + (camera ? ' (im vorhandenen Verteiler, FI-Gruppe 30 mA)' : ''), 'Stk.', mcb[i]]);
     });
-    // wie im Handbuch: ohne einphasige LS-Schalter (alles FI/LS) steht der FI des Drehstromkreises nicht in der Liste (fi_fehlt)
-    var fiFehlt = !camera && r.n_ddr && !chei(mcb).length ? r.n_ddr : 0;
-    if (!camera && r.n_ddr && !fiFehlt) mat.push(['FI-Schutzschalter 4-polig ' + r.ddr_in + ' A, 30 mA, Typ A', 'Stk.', r.n_ddr]);
+    if (!camera && r.n_ddr) mat.push(['FI-Schutzschalter 4-polig ' + r.ddr_in + ' A, 30 mA, Typ A', 'Stk.', r.n_ddr]);
     chei(mcb3).forEach(function (i) { mat.push(['LS-Schalter 3-polig ' + i + ' A, 6 kA', 'Stk.', mcb3[i]]); });
     var tot = function (x) { return sum(chei(x).map(function (i) { return x[i]; })); };
     var perCirc = MOD_RCBO * tot(rcbo) + MOD_MCB * tot(mcb) + MOD_MCB3 * tot(mcb3);
@@ -398,7 +396,7 @@ td.r .art{white-space:normal;display:inline-block;min-width:7em}
     mat.push(['Unterputzverteiler, ' + tab + ' TE, mit N- und PE-Schiene', 'Stk.', 1]);
     mat.push(['Aderleitung H07V-K 6 mm² grün-gelb (Anschluss an PE-Schiene / Potentialausgleich)', 'm', 10]);
     mat.push(marunte);
-    return { materiale: mat, module: mod, tablou: tab, fi_fehlt: fiFehlt };
+    return { materiale: mat, module: mod, tablou: tab };
   }
 
   /* Schnellrechnung: ein eigener Stromkreis für ein Gerät (Leistung W, cos φ, Entfernung Verteiler → Gerät m) */
@@ -587,7 +585,6 @@ function randRezultat(L){
   });
   h += '<h2>Materialliste</h2><table><tr><th>Material</th><th class="r">Menge</th></tr>'+
     m.materiale.map(function(x){ return '<tr><td>'+esc(x[0])+'</td><td class="r">'+x[2]+' '+x[1]+'</td></tr>'; }).join('')+'</table>';
-  if (m.fi_fehlt) h += '<p class="hint">Dazu '+(m.fi_fehlt>1?'kommen':'kommt')+' für die Drehstromgeräte: '+m.fi_fehlt+' FI-Schutzschalter 4-polig '+r.ddr_in+' A, 30 mA, Typ A (im Verteiler schon mitgezählt).</p>';
   h += '<h2>Die verwendeten Regeln</h2><table>'+[
     ['I<sub>c</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>: Der Nennstrom des LS-Schalters liegt zwischen dem Betriebsstrom und der Strombelastbarkeit der Leitung', ART.ic],
     ['Bemessungsleistung der Wohnung: 14,5 kVA ohne, 34 kVA mit elektrischer Warmwasserbereitung; immer Drehstrom', ART.lei],
