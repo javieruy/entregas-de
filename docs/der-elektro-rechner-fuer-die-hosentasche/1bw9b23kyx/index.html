@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Der Elektro-Rechner für die Hosentasche</title>
+<meta name="theme-color" content="#0C1D40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--navy:#0C1D40;--blue:#024DD6;--gold:#F1BA4B;--gray:#545E6F;--line:#D7DFE8;--bg2:#F3F6FA;--green:#00A159;--red:#C10007}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E2633;background:#fff;font-size:16px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:14px 16px 12px}
+header h1{margin:0;font-size:20px;line-height:1.2}
+header p{margin:4px 0 0;font-size:13px;color:#C9D6EA}
+nav{display:flex;background:var(--navy);padding:0 8px;gap:4px;position:sticky;top:0;z-index:5}
+nav button{flex:1;border:0;background:transparent;color:#C9D6EA;font:600 14px inherit;padding:10px 4px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:#fff;border-bottom-color:var(--gold)}
+main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+h2{font-size:18px;color:var(--navy);margin:18px 0 8px}
+h3{font-size:16px;color:var(--navy);margin:0}
+label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin:10px 0 4px}
+select,input[type=number],input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#1E2633}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:440px){.row.s{grid-template-columns:1fr}}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:#1E2633;font-weight:500;margin:10px 0}
+.chk input{width:22px;height:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.card.cam{border-left:4px solid var(--blue)}
+.cam-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{border:0;background:var(--bg2);color:var(--red);font:700 14px inherit;border-radius:8px;padding:8px 10px;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font:700 16px inherit;cursor:pointer;margin:10px 0}
+.btn.p{background:var(--blue);color:#fff}
+.btn.s{background:var(--bg2);color:var(--navy);border:1px solid var(--line)}
+.ded{display:grid;grid-template-columns:1fr 92px;gap:6px 8px;align-items:center;margin-top:6px}
+.ded .chk{margin:0;font-size:14px}
+.ded input[type=number]{padding:6px 8px;font-size:15px}
+.hint{font-size:12.5px;color:var(--gray);margin:4px 0 0}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi div{background:var(--bg2);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:19px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--gray)}
+.circ{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.circ .t{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}
+.circ .nr{background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-size:13px}
+.tags span.ok{border-color:#9FDCC0;background:#E8F7F0}
+.tags span.up{border-color:#F3D08A;background:#FFF7E5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gray);font-size:12.5px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.warn{background:#FFF7E5;border:1px solid #F3D08A;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:12px 0}
+.art{color:var(--blue);font-weight:600}
+td.r .art{white-space:normal;display:inline-block;min-width:7em}
+.formula{background:var(--bg2);border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
+.hide{display:none}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media (max-width:440px){nav{padding:0 4px;gap:0}nav button{font-size:12.5px;padding:10px 3px}}
+@media (max-width:350px){nav button{font-size:11px;padding:10px 2px}}
+@media print{nav,header p,.noprint,#tab-intrare,#tab-rapid,#tab-salvate,#tab-case{display:none!important}#tab-rezultat{display:block!important}body{font-size:12px}main{max-width:none;padding:0}.circ,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Der Elektro-Rechner für die Hosentasche</h1><p>Das Projekt deines Kunden in 2 Minuten, nach DIN VDE 0100 und DIN 18015</p></header>
+<nav class="noprint">
+  <button data-tab="intrare" class="on">Projekt</button>
+  <button data-tab="rezultat">Ergebnis</button>
+  <button data-tab="rapid">Schnellrechner</button>
+  <button data-tab="salvate">Gespeichert</button>
+</nav>
+<main>
+<!-- ============ PROJEKT ============ -->
+<section id="tab-intrare">
+  <label for="numeP">Name des Projekts</label>
+  <input type="text" id="numeP" placeholder="z. B. 2-Zimmer-Wohnung, Lindenstraße 12">
+  <div class="row s">
+    <div><label for="tipL">Art der Wohnung</label>
+      <select id="tipL">
+        <option value="garsoniera">1-Zimmer-Wohnung</option>
+        <option value="ap" selected>Wohnung mit 2 oder mehr Zimmern</option>
+        <option value="casa">Haus</option>
+      </select></div>
+    <div><label for="ww">Warmwasser für Bad und Dusche elektrisch?</label>
+      <select id="ww">
+        <option value="auto" selected>Automatisch (nach den Geräten)</option>
+        <option value="nein">Nein (Gas, Fernwärme): 14,5 kVA</option>
+        <option value="ja">Ja: 34 kVA</option>
+      </select></div>
+  </div>
+  <p class="hint">Automatisch heißt: ja, sobald in einem Raum ein Warmwasserspeicher eingetragen ist. Bei einem Durchlauferhitzer stelle auf „Ja“ und berechne seinen Stromkreis im Schnellrechner.</p>
+  <div class="row s">
+    <div><label for="col">Zuleitung Zähler → Verteiler (m)</label><input type="number" id="col" value="12" min="0" step="1" inputmode="decimal"></div>
+    <div><label for="scol">Querschnitt der Zuleitung</label>
+      <select id="scol"><option value="0" selected>Automatisch (16 mm²)</option><option value="25">Mindestens 25 mm²</option></select></div>
+  </div>
+  <label for="ddr">Fehlerstromschutz 30 mA, Typ A</label>
+  <select id="ddr">
+    <option value="2grupe" selected>Mindestens 2 FI</option>
+    <option value="3grupe">Mindestens 3 FI</option>
+    <option value="mixt">FI, Großgeräte mit FI/LS</option>
+    <option value="rcbo">FI/LS je Stromkreis</option>
+  </select>
+  <p class="hint">Höchstens 6 einphasige Stromkreise je FI; Drehstromgeräte kommen immer an einen FI. Der Überspannungsschutz (SPD) Typ 2 ist immer eingerechnet.</p>
+  <label class="chk"><input type="checkbox" id="oCamera"> Arbeiten in nur einem Raum, Anschluss am vorhandenen Verteiler</label>
+
+  <h2>Die Räume</h2>
+  <p class="hint">Entfernung = Meter Leitung vom Verteiler bis zum entferntesten Punkt des Raums, waagerecht und an den Wänden entlang gemessen, nicht quer durch den Raum.</p>
+  <div id="camere"></div>
+  <button class="btn s" id="addCam">+ Raum hinzufügen</button>
+  <button class="btn s" id="exemplu">Beispiel laden (2-Zimmer-Wohnung)</button>
+  <button class="btn p" id="calc">Projekt berechnen</button>
+  <p id="eroare" class="warn hide"></p>
+</section>
+
+<!-- ============ ERGEBNIS ============ -->
+<section id="tab-rezultat" class="hide"><p class="hint">Trage die Räume ein und tippe auf „Projekt berechnen“.</p></section>
+
+<!-- ============ SCHNELLRECHNER ============ -->
+<section id="tab-rapid" class="hide">
+  <h2>Ein einzelner eigener Stromkreis</h2>
+  <p class="hint">Für ein Gerät mit eigenem Stromkreis (Warmwasserspeicher, Kochfeld, Klimagerät …): LS-Schalter, Querschnitt und Spannungsfall. Ab 4 600 W rechnet der Rechner mit Drehstrom.</p>
+  <label for="rNume">Gerät</label><input type="text" id="rNume" value="Warmwasserspeicher 80 l">
+  <div class="row3">
+    <div><label for="rP">Leistung (W)</label><input type="number" id="rP" value="2000" inputmode="decimal"></div>
+    <div><label for="rCos">cos φ</label><input type="number" id="rCos" value="1" step="0.01" min="0.5" max="1" inputmode="decimal"></div>
+    <div><label for="rL">Länge (m)</label><input type="number" id="rL" value="12" inputmode="decimal"></div>
+  </div>
+  <label for="rCol">Spannungsfall auf der Zuleitung (%)</label><input type="number" id="rCol" value="0.5" step="0.1" inputmode="decimal">
+  <button class="btn p" id="rCalc">Stromkreis berechnen</button>
+  <div id="rOut"></div>
+</section>
+
+<!-- ============ HÄUSER AUS DEM HANDBUCH (öffnet sich mit #haeuser-aus-dem-handbuch) ============ -->
+<section id="tab-case" class="hide"><h2>Die 10 Häuser und Wohnungen aus dem Handbuch</h2>
+<p class="hint">Projekte aus dem Handbuch, fertig geladen. Öffne eines, ändere, was bei deinem Kunden anders ist, und rechne neu.</p><div id="caseLista"></div></section>
+
+<!-- ============ GESPEICHERT ============ -->
+<section id="tab-salvate" class="hide"><h2>Auf diesem Handy gespeicherte Projekte</h2><div id="lista"></div></section>
+<p class="hint noprint" style="text-align:center;margin-top:28px"><a href="anleitung-der-elektro-rechner.pdf" style="color:var(--blue);font-weight:600">Anleitung zum Rechner (PDF)</a></p>
+</main>
+
+<script>
+/* Rechenkern des Praxishandbuchs für Elektriker, JavaScript-Fassung, Regeln nach DIN VDE 0100 und DIN 18015 (Deutschland).
+   Gleiche Regeln und Annahmen wie der Rechenkern, mit dem die Projekte des Handbuchs berechnet sind.
+   Orientierungsprojekte: Sie ersetzen weder die Planung noch die Prüfung durch einen eingetragenen Elektroinstallateur.
+   Raum- und Gerätenamen in der Eingabe bleiben die internen Schlüssel des Handbuchs (z. B. « Bucătărie »). */
+(function (g) {
+  'use strict';
+  var U = 230, U3 = 400, W3 = Math.sqrt(3), RHO = 0.0225, P_PRIZA = 200, P_LAMPA = 100, COS_G = 1;
+  // Bemessungsleistung je Wohnung (VA): ohne / mit elektrischer Warmwasserbereitung; immer Drehstrom
+  var S_VA = { fara: 14500, cu: 34000 };
+  var SLS = [35, 50, 63], COL_MIN = 10, COL_MIN_A = 63;     // SLS-Stufen; die Zuleitung muss mindestens 63 A tragen
+  var MAX_LUM = 12, MAX_PRIZE = 10, PRIZE_IN = 16, PRIZE_S = 2.5, DED_MIN_IN = 16;
+  var DED_TRI = 4600;                                      // Geräte ab dieser Leistung (W) bekommen Drehstrom
+  var S_MIN_IN = { 25: 4, 32: 6 };                         // Mindestquerschnitt nach LS-Schalter
+  var DU_MAX = 3, DU_COL_FISA = 0.5;                       // Spannungsfall: 3 % für alles; Annahme für die Zuleitung im Schnellrechner
+  var CIRC_MIN = [[50, 3], [75, 4], [100, 5], [125, 6], [Infinity, 7]];   // [m² bis, Stromkreise für Licht und Steckdosen]
+  var DDR_CAP = 6;                                         // einphasige Stromkreise je FI (ein dreiphasiger zählt 3)
+  var MOD_MCB = 1, MOD_RCBO = 2, MOD_MCB3 = 3, REZ_PCT = 0.2;
+  var TABLOURI = [36, 48, 60, 72, 84, 96], TAB_MIN = [36, 48];   // Verteiler in Reihen zu 12 TE; Minimum: ein Zimmer / mehrere
+  // je Raum (Anfang des Namens, der längste passende gilt): nach Fläche (m²) oder Länge (m) [bis, Leuchten, Steckdosen]
+  var INF = Infinity, F = function (t) { return { dupa: 'arie', trepte: t }; };
+  var MINIM = {
+    'Bucătări': F([[INF, 2, 9]]), 'Chicinetă': F([[INF, 2, 9]]), 'Living + bucătărie': F([[20, 2, 13], [INF, 3, 14]]),
+    'Living': F([[20, 1, 4], [INF, 2, 5]]), 'Cameră de zi': F([[20, 1, 4], [INF, 2, 5]]), 'Cameră': F([[16, 1, 6], [INF, 2, 8]]),
+    'Cameră tehnică': F([[INF, 1, 1]]), 'Dormitor': F([[16, 1, 6], [INF, 2, 8]]), 'Cameră copii': F([[16, 1, 6], [INF, 2, 8]]),
+    'Sufragerie': F([[INF, 1, 3]]), 'Birou': F([[INF, 1, 4]]), 'Baie': F([[INF, 2, 2]]), 'Grup sanitar': F([[INF, 1, 1]]),
+    'Hol': { dupa: 'lungime', trepte: [[4, 1, 1], [INF, 2, 2]] }, 'Spălătorie': F([[INF, 1, 2]]), 'Debara': F([[INF, 1, 1]]),
+    'Cămară': F([[INF, 1, 1]]), 'Garaj': F([[INF, 1, 1]]), 'Terasă': F([[INF, 1, 1]]), 'Balcon': F([[INF, 1, 1]]), 'Curte': F([[INF, 1, 1]])
+  };
+  // FI-Aufteilung des Projekts → in Deutschland verwendete Aufteilung
+  var DDR_HARTA = { '2grupe': 'de', general: 'de', '3grupe': 'de3', rcbo: 'rcbo', mixt: 'mixt' };
+  var IZ = { 1.5: 17.5, 2.5: 24, 4: 32, 6: 41, 10: 57, 16: 76 };   // zwei belastete Adern
+  var IZ3 = { 1.5: 16, 2.5: 21, 4: 29, 6: 36, 10: 49, 16: 66 };    // drei belastete Adern (Drehstrom)
+  var SECT = [1.5, 2.5, 4, 6, 10, 16], TREPTE = [10, 16, 20, 25, 32, 40, 50, 63];
+  // senkrechte Länge je Punktart (m), wie im Handbuch
+  var VERT = { L: 0.6, A: 0.9, S: 1.5, SC: 1.5, P: 2.3, PB: 1.4, PS: 0.5, D: 2.3 };
+
+  function alegeProtectie(ic, minS, minIn, iz) {
+    iz = iz || IZ;
+    for (var i = 0; i < TREPTE.length; i++) {
+      var In = TREPTE[i];
+      if (In < ic || In < minIn) continue;
+      for (var j = 0; j < SECT.length; j++) if (SECT[j] >= minS && iz[SECT[j]] >= In) return [In, SECT[j]];
+    }
+    throw new Error('Strom zu groß für einen Stromkreis: ' + ic.toFixed(1).replace('.', ',') + ' A');
+  }
+  function urmS(s) { for (var j = 0; j < SECT.length; j++) if (SECT[j] > s) return SECT[j]; return s; }
+  // Länge Verteiler → Punkt (m): waagerecht + senkrecht + 15 % + Anschlussenden
+  function traseu(orizontal, tip) { return (orizontal + VERT[tip]) * 1.15 + 1.2; }
+  function incepe(nume, pref) { return nume.indexOf(pref) === 0; }
+  function sum(a) { return a.reduce(function (t, x) { return t + x; }, 0); }
+
+  /* Punkte eines Raums nach den Mindestwerten der DIN 18015-2: [Steckdosen, Arbeitsplattensteckdosen, Deckenleuchten].
+     Das Handbuch wendet sie vor dem Setzen der Punkte an; wer die Punkte baut, ruft sie hier auf.
+     faraMinim: Projekt ohne Mindestwerte (Arbeiten in nur einem Raum), die Punkte bleiben wie eingegeben. */
+  function prizeMinime(nume, prize, blat, lampi, aplice, arie, lungime, faraMinim) {
+    var k = Object.keys(MINIM).filter(function (x) { return incepe(nume, x); }).sort(function (a, b) { return b.length - a.length; })[0];
+    if (!k || faraMinim) return [prize, blat, lampi];
+    var m = MINIM[k], v = m.dupa === 'lungime' ? lungime : arie;
+    var t = m.trepte.filter(function (x) { return v <= x[0]; })[0];
+    return [Math.max(prize, t[2] - blat), blat, lampi + aplice < t[1] ? t[1] - aplice : lampi];
+  }
+
+  function faraNr(s) { return s.replace(/ \(\d+\)$/, ''); }
+  // Teilt die am stärksten belegten Stromkreise raumweise, bis die Mindestzahl nach Wohnfläche erreicht ist
+  function circuiteMinime(circ, minimC, C) {
+    while (circ.length < minimC) {
+      var c = null, best = -1;
+      circ.forEach(function (x) {
+        var w = (x.tip === 'iluminat' ? P_LAMPA : P_PRIZA) * x.puncte.length;
+        if (x.puncte.length > 1 && w > best) { best = w; c = x; }
+      });
+      if (!c) break;
+      var inc = c.puncte.map(function (p) { return p.inc; }), t = [], i;
+      for (i = 1; i < inc.length; i++) if (inc[i] !== inc[i - 1]) t.push(i);
+      if (!t.length) for (i = 1; i < inc.length; i++) t.push(i);
+      var m = inc.length / 2, x0 = t[0];
+      t.forEach(function (b) { if (Math.abs(b - m) < Math.abs(x0 - m)) x0 = b; });
+      circ.splice(circ.indexOf(c) + 1, 0, C(c.tip, c.descriere, c.puncte.slice(x0)));
+      c.puncte = c.puncte.slice(0, x0);
+    }
+    distinct(circ.map(function (c) { return faraNr(c.descriere); })).forEach(function (b) {
+      var gr = circ.filter(function (c) { return faraNr(c.descriere) === b; });
+      if (gr.length > 1) gr.forEach(function (c, i) { c.descriere = b + ' (' + (i + 1) + ')'; });
+    });
+  }
+  // Verteilt die Stromkreise auf n oder mehr 4-polige FI: höchstens DDR_CAP einphasige je FI,
+  // Licht und Steckdosen desselben Raums möglichst auf verschiedenen FI
+  function grupeDdr(circ, n) {
+    var loc = function (c) { return c.trif ? 3 : 1; }, inc = function (x) { return sum(x.map(loc)); };
+    n = Math.min(Math.max(n, Math.ceil(inc(circ) / DDR_CAP)), Math.max(1, circ.length));
+    var R = { iluminat: 0, prize: 1, dedicat: 2 };
+    var ordine = circ.slice().sort(function (a, b) { return (a.trif ? 0 : 1) - (b.trif ? 0 : 1) || R[a.tip] - R[b.tip]; });
+    var camere = function (c) { return c.puncte.map(function (p) { return p.inc; }); };
+    var conflict = function (x, c) {
+      var cam = camere(c);
+      return x.filter(function (q) {
+        return ((q.tip === 'iluminat' && c.tip === 'prize') || (q.tip === 'prize' && c.tip === 'iluminat')) &&
+          camere(q).some(function (i) { return cam.indexOf(i) >= 0; });
+      }).length;
+    };
+    var gr;
+    for (;; n++) {
+      gr = [];
+      for (var i = 0; i < n; i++) gr.push([]);
+      var ok = ordine.every(function (c) {
+        var best = null, kb;
+        gr.forEach(function (x) {
+          if (inc(x) + loc(c) > DDR_CAP) return;
+          var k = [conflict(x, c), inc(x)];
+          if (!best || k[0] < kb[0] || (k[0] === kb[0] && k[1] < kb[1])) { best = x; kb = k; }
+        });
+        if (best) best.push(c);
+        return !!best;
+      });
+      if (ok) break;
+    }
+    var nrMin = function (x) { return Math.min.apply(null, x.map(function (c) { return c.nr; })); };
+    gr = gr.filter(function (x) { return x.length; }).sort(function (a, b) { return nrMin(a) - nrMin(b); });
+    gr.forEach(function (x, i) { x.forEach(function (c) { c.ddr = gr.length > 1 ? 'DDR ' + (i + 1) : 'DDR'; }); });
+    return gr.length;
+  }
+
+  /* Eingabe: { tip, coloana_m (0 = ein Raum am vorhandenen Verteiler), ddr_mod, arie_m2 (ohne Außenbereich), n_incaperi, [s_col_min],
+                [apa_calda] (true / false; ohne Angabe: ja, wenn ein Warmwasserspeicher dabei ist),
+                puncte: [{ tip, inc, zona, nivel, numeInc, nume, p, cosfi, lung }] } */
+  function proiect(L) {
+    var pts = L.puncte, circ = [], acasa = L.coloana_m > 0;
+    function C(tip, descriere, puncte) {
+      return { nr: 0, tip: tip, descriere: descriere, puncte: puncte, p_inst: 0, ic: 0, In: 0, s: 0, s0: 0, lung: 0, du: 0, du_tot: 0,
+               limita: 0, ddr: '', cablu_m: 0, faza: 'L', trif: false };
+    }
+    function add(tip, lista, desc, mx) {
+      for (var i = 0; i < lista.length; i += mx)
+        circ.push(C(tip, desc + (lista.length > mx ? ' (' + (Math.floor(i / mx) + 1) + ')' : ''), lista.slice(i, i + mx)));
+    }
+    var grup = { zi: [], noapte: [], etaj: [] };
+    pts.forEach(function (p) {
+      if (p.tip === 'L' || p.tip === 'A') grup[p.nivel === 1 ? 'etaj' : (p.zona === 'noapte' ? 'noapte' : 'zi')].push(p);
+    });
+    var numeG = { zi: 'Iluminat zona de zi', noapte: 'Iluminat zona de noapte', etaj: 'Iluminat etaj' };
+    ['zi', 'noapte', 'etaj'].forEach(function (z) { add('iluminat', grup[z], numeG[z], MAX_LUM); });
+    if (circ.length === 1) circ[0].descriere = L.n_incaperi > 3 ? 'Iluminat (toată locuința)' : 'Iluminat';
+    var P = { buc: [], um: [], ext: [], etaj: [], noapte: [], zi: [] };
+    pts.forEach(function (p) {
+      if (p.tip !== 'P' && p.tip !== 'PB' && p.tip !== 'PS') return;
+      P[p.numeInc.toLowerCase().indexOf('bucătări') === 0 ? 'buc' : p.zona === 'umed' ? 'um' : p.zona === 'ext' ? 'ext' :
+        p.nivel === 1 ? 'etaj' : p.zona === 'noapte' ? 'noapte' : 'zi'].push(p);
+    });
+    add('prize', P.zi, (P.noapte.length || P.etaj.length || P.buc.length) ? 'Prize zona de zi' : 'Prize', MAX_PRIZE);
+    add('prize', P.noapte, 'Prize zona de noapte', MAX_PRIZE);
+    add('prize', P.etaj, 'Prize etaj', MAX_PRIZE);
+    add('prize', P.buc, 'Prize bucătărie', MAX_PRIZE);
+    add('prize', P.um.concat(P.ext), 'Prize ' + [].concat(P.um.length ? ['baie/spălătorie'] : [], P.ext.length ? ['exterior'] : []).join(' și '), MAX_PRIZE);
+    var minC = 0;
+    if (acasa) { minC = CIRC_MIN.filter(function (x) { return L.arie_m2 <= x[0]; })[0][1]; circuiteMinime(circ, minC, C); }
+    pts.forEach(function (p) { if (p.tip === 'D') circ.push(C('dedicat', p.nume, [p])); });
+
+    circ.forEach(function (c) {
+      c.p_inst = c.tip === 'iluminat' ? P_LAMPA * c.puncte.length : (c.tip === 'prize' ? P_PRIZA * c.puncte.length : c.puncte[0].p);
+    });
+    var piTot = sum(circ.map(function (c) { return c.p_inst; }));
+    var cald = L.apa_calda === undefined || L.apa_calda === null ?
+      circ.some(function (c) { return incepe(c.descriere, 'Boiler electric'); }) : !!L.apa_calda;
+    var pa = cald ? S_VA.cu : S_VA.fara, icG = pa / (W3 * U3 * COS_G);
+    var Ing = SLS.filter(function (t) { return t >= icG; })[0];
+    var sCol = Math.max(SECT.filter(function (x) { return x >= COL_MIN && IZ3[x] >= Math.max(Ing, COL_MIN_A); })[0], L.s_col_min || 0);
+    var duCol = W3 * L.coloana_m * icG * RHO / (sCol * U3) * 100;
+    circ.forEach(function (c, i) {
+      c.nr = i + 1;
+      var cf = c.tip === 'dedicat' ? (c.puncte[0].cosfi || 1) : 1;
+      c.trif = c.tip === 'dedicat' && c.p_inst >= DED_TRI;
+      var iz = c.trif ? IZ3 : IZ;
+      c.ic = c.trif ? c.p_inst / (W3 * U3 * cf) : c.p_inst / (U * cf);
+      if (c.tip === 'iluminat') { c.In = 10; c.s = 1.5; }
+      else if (c.tip === 'prize') { c.In = PRIZE_IN; c.s = PRIZE_S; }
+      else { var a = alegeProtectie(c.ic, 2.5, DED_MIN_IN, iz); c.In = a[0]; c.s = Math.max(a[1], S_MIN_IN[c.In] || 0); }
+      if (!(c.ic <= c.In && c.In <= iz[c.s])) throw new Error('Stromkreis ' + c.nr + ' hält Ic ≤ In ≤ Iz nicht ein');
+      c.lung = Math.max.apply(null, c.puncte.map(function (p) { return p.lung; }));
+      var du = function (s) { return (c.trif ? W3 / U3 : 2 / U) * c.lung * c.ic * RHO / s * 100; };
+      c.s0 = c.s; c.du = du(c.s); c.limita = DU_MAX;
+      while (c.du + duCol > c.limita && c.s < 16) { c.s = urmS(c.s); c.du = du(c.s); }
+      c.du_tot = c.du + duCol;
+      c.cablu_m = sum(c.puncte.map(function (p) { return p.lung; })) * (c.puncte.length > 1 ? 0.55 : 1);
+    });
+    // gleichmäßige Aufteilung auf die Außenleiter
+    var sarc = { L1: 0, L2: 0, L3: 0 }, fz = ['L1', 'L2', 'L3'];
+    circ.slice().sort(function (a, b) { return b.p_inst - a.p_inst; }).forEach(function (c) {
+      if (c.trif) { c.faza = 'L1–L3'; fz.forEach(function (f) { sarc[f] += c.p_inst / 3; }); return; }
+      var f = fz.reduce(function (m, k) { return sarc[k] < sarc[m] ? k : m; }, 'L1');
+      c.faza = f; sarc[f] += c.p_inst;
+    });
+    var mod = L.ddr_mod || '2grupe', efectiv = DDR_HARTA[mod], nDdr;
+    if (!efectiv) throw new Error('Unbekannte FI-Aufteilung: ' + mod);
+    if (efectiv === 'rcbo') {      // FI/LS je Stromkreis; dreiphasige Stromkreise kommen auf einen FI
+      circ.forEach(function (c) { c.ddr = c.trif ? 'DDR' : 'RCBO'; });
+      nDdr = circ.some(function (c) { return c.trif; }) ? 1 : 0;
+    } else if (!acasa) { circ.forEach(function (c) { c.ddr = 'DDR'; }); nDdr = 1; }
+    else {
+      circ.forEach(function (c) { if (efectiv === 'mixt' && c.tip === 'dedicat' && !c.trif) c.ddr = 'RCBO'; });
+      nDdr = grupeDdr(circ.filter(function (c) { return c.ddr !== 'RCBO'; }), efectiv === 'de3' ? 3 : 2);
+    }
+    return { puncte: pts, circuite: circ, pi: piTot, pa: pa, cos: COS_G, ic: icG, cald: cald, circ_min: minC,
+             circ_lp: circ.filter(function (c) { return c.tip !== 'dedicat'; }).length,
+             In_g: Ing, s_col: sCol, du_col: duCol, ddr_in: Ing <= 40 ? 40 : 63, loc: L, trifazat: true, faze: sarc,
+             n_ddr: nDdr, n_ddr_a: nDdr, mod_ddr: mod, spd: acasa || !!L.spd };
+  }
+  function distinct(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function cnt(arr) { var m = {}; arr.forEach(function (k) { m[k] = (m[k] || 0) + 1; }); return m; }
+  function chei(m) { return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); }
+  function sv(s) { return String(s).replace('.', ','); }
+
+  /* Materialliste mit Mengen (Schätzung): { materiale: [[Bezeichnung, Einheit, Menge]], module (TE), tablou (TE) } */
+  function materiale(r) {
+    var m = {}, m5 = {}, tub = 0, mat = [];
+    r.circuite.forEach(function (c) { var x = c.trif ? m5 : m; x[c.s] = (x[c.s] || 0) + c.cablu_m; tub += c.cablu_m; });
+    var n = cnt(r.puncte.map(function (p) { return p.tip; }));
+    function N(k) { return n[k] || 0; }
+    var camera = (r.loc.coloana_m || 0) === 0, rot5 = function (x) { return Math.max(5, Math.ceil(x / 5) * 5); };
+    chei(m).forEach(function (s) { mat.push(['NYM-J 3×' + sv(s) + ' mm² (Cu)', 'm', rot5(m[s])]); });
+    chei(m5).forEach(function (s) { mat.push(['NYM-J 5×' + sv(s) + ' mm² (Cu)', 'm', rot5(m5[s])]); });
+    mat.push(['Flexibles Leerrohr PVC Ø20 mm', 'm', Math.max(10, Math.ceil(tub * 0.9 / 10) * 10)]);
+    if (!camera) mat.push(['Zuleitung NYM-J 5×' + sv(r.s_col) + ' mm² (Zähler → Verteiler)', 'm', Math.ceil(r.loc.coloana_m * 1.1 + 1)]);
+    var np = N('P') + N('PB') + N('PS') + N('D'), dozeAp = np + N('S') + N('SC');
+    if (dozeAp) mat.push(['Gerätedose Ø60 mm, Unterputz', 'Stk.', dozeAp]);
+    mat.push(['Abzweigdose, Unterputz', 'Stk.', r.loc.n_incaperi + 2]);
+    if (np) mat.push(['Schuko-Steckdose, einfach, 16 A', 'Stk.', np]);
+    if (N('S')) mat.push(['Ausschalter 10 A', 'Stk.', N('S')]);
+    if (N('SC')) mat.push(['Wechselschalter 10 A (Leitung NYM-J 5×1,5 mm²)', 'Stk.', N('SC')]);
+    if (N('L') + N('A')) mat.push(['Dose / Fassung für Leuchte (Leuchte wählt der Bauherr)', 'Stk.', N('L') + N('A')]);
+    var In = function (f) { return cnt(r.circuite.filter(f).map(function (c) { return c.In; })); };
+    var rcbo = In(function (c) { return c.ddr === 'RCBO'; }), mcb = In(function (c) { return c.ddr !== 'RCBO' && !c.trif; }), mcb3 = In(function (c) { return c.trif; });
+    chei(rcbo).forEach(function (i) { mat.push(['FI/LS-Schalter B' + i + ', 1P+N, 30 mA, Typ A', 'Stk.', rcbo[i]]); });
+    chei(mcb).forEach(function (i) {
+      mat.push(['LS-Schalter B' + i + ', 1-polig, 6 kA' + (camera ? ' (im vorhandenen Verteiler, FI-Gruppe 30 mA)' : ''), 'Stk.', mcb[i]]);
+    });
+    // wie im Handbuch: ohne einphasige LS-Schalter (alles FI/LS) steht der FI des Drehstromkreises nicht in der Liste (fi_fehlt)
+    var fiFehlt = !camera && r.n_ddr && !chei(mcb).length ? r.n_ddr : 0;
+    if (!camera && r.n_ddr && !fiFehlt) mat.push(['FI-Schutzschalter 4-polig ' + r.ddr_in + ' A, 30 mA, Typ A', 'Stk.', r.n_ddr]);
+    chei(mcb3).forEach(function (i) { mat.push(['LS-Schalter 3-polig ' + i + ' A, 6 kA', 'Stk.', mcb3[i]]); });
+    var tot = function (x) { return sum(chei(x).map(function (i) { return x[i]; })); };
+    var perCirc = MOD_RCBO * tot(rcbo) + MOD_MCB * tot(mcb) + MOD_MCB3 * tot(mcb3);
+    var marunte = ['Dosen, Verbindungsklemmen, Isolierband, Dübel, Gips (Pauschalschätzung)', 'Set', 1];
+    if (camera) { mat.push(marunte); return { materiale: mat, module: perCirc, tablou: 0 }; }
+    mat.push(['SLS-Schalter 3-polig ' + r.In_g + ' A (im Zählerschrank)', 'Stk.', 1]);
+    if (r.spd) mat.push(['Überspannungsschutz (SPD) Typ 2, 3P+N', 'Stk.', 1]);
+    var mod = perCirc + 4 * r.n_ddr + (r.spd ? 4 : 0), nec = Math.ceil(mod * (1 + REZ_PCT));
+    var tab = TABLOURI.filter(function (t) { return nec <= t; })[0];
+    if (tab === undefined) throw new Error('Kein Verteiler groß genug für ' + nec + ' TE');
+    tab = Math.max(tab, TAB_MIN[r.loc.tip === 'garsoniera' ? 0 : 1]);
+    mat.push(['Unterputzverteiler, ' + tab + ' TE, mit N- und PE-Schiene', 'Stk.', 1]);
+    mat.push(['Aderleitung H07V-K 6 mm² grün-gelb (Anschluss an PE-Schiene / Potentialausgleich)', 'm', 10]);
+    mat.push(marunte);
+    return { materiale: mat, module: mod, tablou: tab, fi_fehlt: fiFehlt };
+  }
+
+  /* Schnellrechnung: ein eigener Stromkreis für ein Gerät (Leistung W, cos φ, Entfernung Verteiler → Gerät m) */
+  function circuit(P, cosfi, L, duCol) {
+    duCol = duCol === undefined ? DU_COL_FISA : duCol;
+    var tri = P >= DED_TRI, ic = tri ? P / (W3 * U3 * cosfi) : P / (U * cosfi);
+    var a = alegeProtectie(ic, 2.5, DED_MIN_IN, tri ? IZ3 : IZ), s0 = Math.max(a[1], S_MIN_IN[a[0]] || 0), s = s0;
+    var du = function (S) { return (tri ? W3 * L * ic * RHO / (S * U3) : 2 * L * ic * RHO / (S * U)) * 100; };
+    while (du(s) > DU_MAX - duCol && s < 16) s = urmS(s);
+    return { tri: tri, ic: ic, In: a[0], s0: s0, du0: du(s0), s: s, du_tot: du(s) + duCol, limita: DU_MAX, cablu: Math.ceil((L * 1.15 + 1.2) / 5) * 5 };
+  }
+
+  var API = { proiect: proiect, materiale: materiale, circuit: circuit, traseu: traseu, alegeProtectie: alegeProtectie, prizeMinime: prizeMinime,
+              IZ: IZ, IZ3: IZ3, S_VA: S_VA, ipoteze: { P_LAMPA: P_LAMPA, P_PRIZA: P_PRIZA, COS_G: COS_G, RHO: RHO, DU_COL_FISA: DU_COL_FISA } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else g.MotorDE = API;
+})(this);
+
+</script>
+<script>
+/* Die 10 Häuser aus dem Handbuch, fertig zum Laden. */
+window.CASE_MANUAL = [{"cod": "C1-001", "nume": "3-Zimmer-Wohnung im MFH, Heizung und Warmwasser mit Gas", "set": {"numeP": "C1-001 · 3-Zimmer-Wohnung im MFH, Heizung und Warmwasser mit Gas", "tipL": "ap", "scol": "0", "ww": "auto", "col": 12, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "living", "A": 18.0, "len": 5.0, "dist": 7.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 9.4, "len": 3.6, "dist": 11.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 5, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "baie", "A": 5.0, "len": 3.6, "dist": 12.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "intrare", "A": 4.2, "len": 3.0, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 6.4, "len": 4.6, "dist": 8.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "SC", "ded": {}}, {"t": "debara", "A": 2.0, "len": 1.4, "dist": 9.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 14.4, "len": 4.0, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "dormitor", "A": 11.5, "len": 3.6, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "balcon", "A": 6.5, "len": 3.6, "dist": 13.0, "nivel": 0, "lampi": 0, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C8-023", "nume": "Kompakte 2-Zimmer-Wohnung · Warmwasserspeicher", "set": {"numeP": "C8-023 · Kompakte 2-Zimmer-Wohnung · Warmwasserspeicher", "tipL": "ap", "scol": "0", "ww": "auto", "col": 12, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "living", "A": 12.9, "len": 3.8, "dist": 5.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 10.2, "len": 3.4, "dist": 7.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 5.3, "len": 2.4, "dist": 4.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 6, "blat": 3, "sw": "S", "ded": {}}, {"t": "intrare", "A": 5.3, "len": 2.4, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 4.4, "len": 2.2, "dist": 5.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}]}, {"cod": "C1-010", "nume": "1-Zimmer-Wohnung · Induktionskochfeld, Backofen, Geschirrspüler", "set": {"numeP": "C1-010 · 1-Zimmer-Wohnung · Induktionskochfeld, Backofen, Geschirrspüler", "tipL": "garsoniera", "scol": "0", "ww": "auto", "col": 12, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "camera", "A": 14.8, "len": 3.9, "dist": 7.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 9.5, "len": 3.8, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900, "plita": 7200}}, {"t": "intrare", "A": 5.4, "len": 3.2, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 3.7, "len": 2.2, "dist": 6.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "balcon", "A": 1.7, "len": 1.7, "dist": 7.0, "nivel": 0, "lampi": 0, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C8-026", "nume": "2-Zimmer-Wohnung, getrennte Zimmer · Backofen, Warmwasserspeicher, Geschirrspüler", "set": {"numeP": "C8-026 · 2-Zimmer-Wohnung, getrennte Zimmer · Backofen, Warmwasserspeicher, Geschirrspüler", "tipL": "ap", "scol": "0", "ww": "auto", "col": 12, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "living", "A": 16.3, "len": 4.4, "dist": 8.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 13.3, "len": 3.7, "dist": 11.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "intrare", "A": 4.1, "len": 2.7, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 6.2, "len": 4.1, "dist": 6.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "debara", "A": 1.7, "len": 1.5, "dist": 8.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 7.2, "len": 3.0, "dist": 6.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 6, "blat": 3, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "baie", "A": 5.8, "len": 2.4, "dist": 8.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}, {"t": "balcon", "A": 6.2, "len": 2.6, "dist": 11.0, "nivel": 0, "lampi": 0, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C1-007", "nume": "4-Zimmer-Wohnung · 1 Klimagerät", "set": {"numeP": "C1-007 · 4-Zimmer-Wohnung · 1 Klimagerät", "tipL": "ap", "scol": "0", "ww": "auto", "col": 12, "ddr": "3grupe", "oCamera": false}, "cams": [{"t": "living", "A": 19.8, "len": 5.2, "dist": 8.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 11.4, "len": 3.8, "dist": 12.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {}}, {"t": "baie", "A": 8.4, "len": 3.8, "dist": 14.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "intrare", "A": 4.2, "len": 3.0, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 8.4, "len": 6.0, "dist": 9.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "SC", "ded": {}}, {"t": "debara", "A": 2.0, "len": 1.4, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 12.1, "len": 3.5, "dist": 7.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 10.2, "len": 3.5, "dist": 10.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 9.6, "len": 3.5, "dist": 13.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "wc", "A": 4.5, "len": 3.5, "dist": 14.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C6-015", "nume": "Mittlerer Bungalow, 3 Schlafzimmer · Backofen, Warmwasserspeicher, Geschirrspüler", "set": {"numeP": "C6-015 · Mittlerer Bungalow, 3 Schlafzimmer · Backofen, Warmwasserspeicher, Geschirrspüler", "tipL": "casa", "scol": "0", "ww": "auto", "col": 18, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "dormitor", "A": 13.7, "len": 3.8, "dist": 7.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 12.2, "len": 3.6, "dist": 10.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 12.2, "len": 3.6, "dist": 14.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 10.6, "len": 7.6, "dist": 15.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 4.2, "len": 3.0, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "living", "A": 24.6, "len": 5.6, "dist": 10.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 7, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 14.1, "len": 4.4, "dist": 13.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "spalatorie", "A": 7.9, "len": 4.4, "dist": 15.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}, {"t": "terasa", "A": 23.3, "len": 10.6, "dist": 17.5, "nivel": 0, "lampi": 0, "aplice": 2, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C6-030", "nume": "Großer Bungalow, 4 Schlafzimmer · Induktionskochfeld, Backofen, Warmwasserspeicher, Geschirrspüler, 2 Klimageräte", "set": {"numeP": "C6-030 · Großer Bungalow, 4 Schlafzimmer · Induktionskochfeld, Backofen, Warmwasserspeicher, Geschirrspüler, 2 Klimageräte", "tipL": "casa", "scol": "0", "ww": "auto", "col": 18, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "dormitor", "A": 15.2, "len": 4.0, "dist": 7.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "dormitor", "A": 12.9, "len": 3.8, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "copii", "A": 11.4, "len": 3.8, "dist": 14.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 9.9, "len": 3.8, "dist": 16.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 19.5, "len": 13.0, "dist": 15.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "SC", "ded": {}}, {"t": "living", "A": 27.6, "len": 6.0, "dist": 11.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 8, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 16.6, "len": 4.6, "dist": 15.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900, "plita": 7200}}, {"t": "birou", "A": 15.6, "len": 4.6, "dist": 17.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 6.2, "len": 2.6, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "spalatorie", "A": 5.3, "len": 2.4, "dist": 12.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {"boiler": 2400, "msr": 2200}}, {"t": "centrala", "A": 4.8, "len": 2.4, "dist": 14.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "terasa", "A": 14.9, "len": 6.2, "dist": 20.5, "nivel": 0, "lampi": 0, "aplice": 2, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C7-001", "nume": "Haus EG + OG, 3 Schlafzimmer · Warmwasserspeicher", "set": {"numeP": "C7-001 · Haus EG + OG, 3 Schlafzimmer · Warmwasserspeicher", "tipL": "casa", "scol": "0", "ww": "auto", "col": 20, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "living", "A": 21.0, "len": 5.0, "dist": 14.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 15.1, "len": 4.2, "dist": 12.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {}}, {"t": "hol", "A": 7.8, "len": 3.0, "dist": 6.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.7, "len": 2.6, "dist": 5.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "wc", "A": 4.2, "len": 2.6, "dist": 8.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "spalatorie", "A": 4.7, "len": 2.6, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}, {"t": "dormitor", "A": 16.7, "len": 4.4, "dist": 17.0, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 8, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 16.0, "len": 4.2, "dist": 17.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 9.0, "len": 3.0, "dist": 13.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 6.6, "len": 3.0, "dist": 13.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 10.2, "len": 3.4, "dist": 13.5, "nivel": 1, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C7-019", "nume": "Haus EG + DG · Backofen, Geschirrspüler, 3 Klimageräte", "set": {"numeP": "C7-019 · Haus EG + DG · Backofen, Geschirrspüler, 3 Klimageräte", "tipL": "casa", "scol": "0", "ww": "auto", "col": 20, "ddr": "2grupe", "oCamera": false}, "cams": [{"t": "living", "A": 21.6, "len": 5.4, "dist": 11.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 14.4, "len": 4.0, "dist": 16.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "hol", "A": 9.4, "len": 3.6, "dist": 11.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.7, "len": 2.6, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 8.3, "len": 3.2, "dist": 14.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "dormitor", "A": 16.6, "len": 4.6, "dist": 22.0, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 8, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "dormitor", "A": 15.8, "len": 4.4, "dist": 21.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "hol", "A": 9.4, "len": 3.6, "dist": 16.5, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.7, "len": 2.6, "dist": 17.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 8.3, "len": 3.2, "dist": 18.0, "nivel": 1, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C1-043", "nume": "Haus EG + OG, Garage im EG · Induktionskochfeld, 1 Klimagerät", "set": {"numeP": "C1-043 · Haus EG + OG, Garage im EG · Induktionskochfeld, 1 Klimagerät", "tipL": "casa", "scol": "0", "ww": "auto", "col": 20, "ddr": "3grupe", "oCamera": false}, "cams": [{"t": "living", "A": 22.0, "len": 5.0, "dist": 15.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 12.3, "len": 4.4, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 5, "blat": 4, "sw": "S", "ded": {"plita": 7200}}, {"t": "garaj", "A": 14.1, "len": 4.4, "dist": 14.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 9.6, "len": 4.0, "dist": 12.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.3, "len": 2.4, "dist": 12.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "wc", "A": 3.8, "len": 2.4, "dist": 13.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "spalatorie", "A": 7.7, "len": 3.2, "dist": 17.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "dormitor", "A": 17.6, "len": 4.2, "dist": 23.0, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 8, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 15.1, "len": 4.2, "dist": 21.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 13.4, "len": 4.2, "dist": 24.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 9.6, "len": 4.0, "dist": 17.5, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.3, "len": 2.4, "dist": 17.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 6.7, "len": 2.8, "dist": 18.0, "nivel": 1, "lampi": 1, "aplice": 1, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "birou", "A": 4.8, "len": 2.4, "dist": 20.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}]}];
+
+</script>
+<script>
+(function(){
+'use strict';
+var M = window.MotorDE;
+var $ = function(id){ return document.getElementById(id); };
+var f = function(x, d){ return Number(x).toFixed(d === undefined ? 1 : d).replace('.', ','); };
+var g = function(x, d){ return f(x, d).replace(/,0+$/, ''); };                              // ohne überflüssige Nullen
+var mil = function(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); }; // 2 000
+var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+// Raumarten: interner Schlüssel des Rechenkerns (Namen des Handbuchs) und Zone; ETI = angezeigter Name
+var TIP = {
+  living:['Living','zi'], dormitor:['Dormitor','noapte'], copii:['Cameră copii','noapte'], birou:['Birou','noapte'],
+  camera:['Cameră','zi'], openspace:['Living + bucătărie','zi'], bucatarie:['Bucătărie','zi'], baie:['Baie','umed'],
+  wc:['Grup sanitar','umed'], hol:['Hol','zi'], intrare:['Hol intrare','zi'], spalatorie:['Spălătorie','umed'],
+  debara:['Debara','zi'], camara:['Cămară','zi'], dressing:['Dressing','noapte'], balcon:['Balcon','ext'],
+  terasa:['Terasă','ext'], garaj:['Garaj','ext'], scara:['Casa scării','zi'], centrala:['Cameră tehnică','zi']
+};
+var ETI = { living:'Wohnzimmer', dormitor:'Schlafzimmer', copii:'Kinderzimmer', birou:'Arbeitszimmer', camera:'Zimmer', openspace:'Wohnzimmer mit offener Küche',
+  bucatarie:'Küche', baie:'Bad', wc:'WC', hol:'Flur', intrare:'Diele', spalatorie:'Waschküche', debara:'Abstellraum', camara:'Speisekammer',
+  dressing:'Ankleide', balcon:'Balkon', terasa:'Terrasse', garaj:'Garage', scara:'Treppenhaus', centrala:'Technikraum' };
+var FLUR = { hol:1, intrare:1 };   // hier zählt die Länge, nicht die Fläche
+function flurLen(A){ return Math.max(1, Math.round(A / 1.3 * 2) / 2); }
+// Vorschlag je Raum: der des Handbuchs, angehoben auf das Minimum der DIN 18015-2
+function sugestie(t, A, len){
+  var d = {lampi:1, aplice:0, prize:0, blat:0, sw:'S'};
+  if (t==='living'){ d.lampi = A<16?1:2; d.prize = Math.min(8, Math.max(4, Math.round(A/3.5))); }
+  else if (t==='birou') d.prize = 5;
+  else if (t==='camera') d.lampi = A<16?1:2;
+  else if (t==='openspace'){ d.lampi = A<26?2:3; d.blat = 4; d.aplice = 1; }
+  else if (t==='bucatarie'){ d.aplice = 1; d.blat = 4; }
+  else if (t==='baie') d.aplice = 1;
+  else if (t==='hol') d.lampi = A<5?1:2;
+  else if (t==='balcon'||t==='terasa'){ d.lampi = 0; d.aplice = A<8?1:2; }
+  else if (t==='garaj'){ d.lampi = 2; d.prize = 2; }
+  else if (t==='scara') d.sw = 'SC';
+  var m = M.prizeMinime(TIP[t][0], d.prize, d.blat, d.lampi, d.aplice, A, len);
+  d.prize = m[0]; d.lampi = m[2];
+  return d;
+}
+// Geräte mit eigenem Stromkreis (Schlüssel, interner Name des Rechenkerns, W, cos φ); APA = angezeigter Name
+var APARATE = [
+  ['boiler','Boiler electric',2000,1.0],['msr','Mașină de spălat rufe',2200,0.95],['msv','Mașină de spălat vase',2100,1.0],
+  ['cuptor','Cuptor electric încorporabil',2900,1.0],['plita','Plită cu inducție',7200,1.0],['plita2','Plită electrică cu 2 zone',3500,1.0],
+  ['ac','Aer condiționat',1200,0.9],['usc','Uscător de rufe',2500,0.95],['rad','Radiator electric de baie',1000,1.0],
+  ['ipard','Încălzire în pardoseală',1200,1.0],['pompa','Pompă de apă (hidrofor)',1100,0.85]
+];
+var APA = { boiler:'Warmwasserspeicher', msr:'Waschmaschine', msv:'Geschirrspüler', cuptor:'Einbaubackofen', plita:'Induktionskochfeld (Drehstrom)',
+  plita2:'Elektrokochfeld, 2 Zonen', ac:'Klimagerät', usc:'Wäschetrockner', rad:'Elektrischer Badheizkörper', ipard:'Elektrische Fußbodenheizung',
+  pompa:'Wasserpumpe (Hauswasserwerk)' };
+// was der Rechenkern mit den Namen des Handbuchs zurückgibt → angezeigte Namen
+var DESC = { 'Iluminat zona de zi':'Licht Wohnbereich', 'Iluminat zona de noapte':'Licht Schlafbereich', 'Iluminat etaj':'Licht OG',
+  'Iluminat (toată locuința)':'Licht (ganze Wohnung)', 'Iluminat':'Beleuchtung', 'Prize':'Steckdosen', 'Prize zona de zi':'Steckdosen Wohnbereich',
+  'Prize zona de noapte':'Steckdosen Schlafbereich', 'Prize etaj':'Steckdosen OG', 'Prize bucătărie':'Steckdosen Küche', 'Prize baie/spălătorie':'Steckdosen Bad/Waschküche',
+  'Prize exterior':'Außensteckdosen', 'Prize baie/spălătorie și exterior':'Steckdosen Bad/Waschküche und außen' };
+var DESC_D = {};   // eigene Stromkreise: interner Name → angezeigter Name (füllt intrare())
+function desc(d){ var m = d.match(/^(.*?)( \(\d+\))?$/); return (DESC[m[1]] || DESC_D[m[1]] || m[1]) + (m[2] || ''); }
+function fiEt(d){ return d === 'RCBO' ? 'FI/LS' : d.replace(/^DDR/, 'FI'); }
+var ART = { ic:'DIN VDE 0100-430 und DIN VDE 0298-4', sect:'DIN VDE 0100-520 und DIN 18015-1', du:'DIN VDE 0100-520 · 525 und DIN 18015-1', lei:'DIN 18015-1 · Bild A.1',
+  kreis:'DIN 18015-2 · Tab. 1', raum:'DIN 18015-2 · Tab. 2', fi:'DIN VDE 0100-410 · 411.3.3 und 411.3.4', typ:'DIN VDE 0100-530 · 531.3.3',
+  spd:'DIN VDE 0100-443 · 443.4 und DIN VDE 0100-534', phase:'VDE-AR-N 4100' };
+
+var stare = { camere: [] }, ultim = null, uid = 0;
+function camNoua(t){ var A = t==='baie'?4:(t==='bucatarie'?8:12); return umple({ id:'c'+(++uid), t:t, A:A, dist:8, nivel:0, ded:{} }); }
+function umple(c){ if (FLUR[c.t] && !c.len) c.len = flurLen(c.A); return Object.assign(c, sugestie(c.t, c.A, c.len)); }
+
+function opt(sel, pairs){ return pairs.map(function(p){ return '<option value="'+p[0]+'"'+(p[0]==sel?' selected':'')+'>'+esc(p[1])+'</option>'; }).join(''); }
+function num(id, v, lab, step){ return '<div><label>'+lab+'</label><input type="number" data-k="'+id+'" value="'+v+'" min="0" step="'+(step||1)+'" inputmode="decimal"></div>'; }
+function randCamere(){
+  $('camere').innerHTML = stare.camere.map(function(c, i){
+    var ded = APARATE.map(function(a){ var on = c.ded[a[0]]; return '<label class="chk"><input type="checkbox" data-ded="'+a[0]+'"'+(on?' checked':'')+'> '+esc(APA[a[0]])+'</label>'+
+      '<input type="number" data-dedw="'+a[0]+'" value="'+(on?on:a[2])+'" step="100" inputmode="decimal" aria-label="Leistung in W">'; }).join('');
+    return '<div class="card cam" data-i="'+i+'"><div class="cam-h"><h3>'+(i+1)+'. '+esc(ETI[c.t])+'</h3><button class="x" data-del="'+i+'">Löschen</button></div>'+
+      '<div class="row s"><div><label>Raumart</label><select data-k="t">'+opt(c.t, Object.keys(TIP).map(function(k){ return [k, ETI[k]]; }))+'</select></div>'+
+      num('A', c.A, 'Fläche (m²)', 0.5)+'</div>'+
+      (FLUR[c.t] ? '<div class="row s">'+num('len', c.len, 'Länge des Flurs (m)', 0.5)+'</div>' : '')+
+      '<div class="row">'+num('dist', c.dist, 'Entfernung (m)', 0.5)+
+      '<div><label>Etage</label><select data-k="nivel">'+opt(c.nivel, [[0,'EG / Wohnung'],[1,'OG / DG']])+'</select></div></div>'+
+      '<div class="row">'+num('lampi', c.lampi, 'Deckenleuchten')+num('aplice', c.aplice, 'Wandleuchten')+'</div>'+
+      '<div class="row">'+num('prize', c.prize, 'Steckdosen')+num('blat', c.blat, 'Steckd. Arbeitsplatte')+'</div>'+
+      '<div><label>Lichtschaltung</label><select data-k="sw">'+opt(c.sw, [['S','Ausschalter (von einer Stelle)'],['SC','Wechselschalter (von zwei Stellen)']])+'</select></div>'+
+      '<details><summary class="hint" style="margin-top:10px;cursor:pointer">Geräte mit eigenem Stromkreis (W)</summary><div class="ded">'+ded+'</div></details></div>';
+  }).join('');
+}
+$('camere').addEventListener('change', function(e){
+  var card = e.target.closest('.cam'); if (!card) return; var c = stare.camere[+card.dataset.i];
+  var k = e.target.dataset.k;
+  if (k === 't' || k === 'A' || k === 'len'){ c[k] = k==='t' ? e.target.value : +e.target.value; if (k !== 'len') c.len = 0; umple(c); randCamere(); return; }
+  if (k) { c[k] = (k==='sw') ? e.target.value : +e.target.value; return; }
+  var d = e.target.dataset.ded, dw = e.target.dataset.dedw;
+  if (d) { if (e.target.checked) c.ded[d] = +card.querySelector('[data-dedw="'+d+'"]').value; else delete c.ded[d]; }
+  if (dw && c.ded[dw] !== undefined) c.ded[dw] = +e.target.value;
+});
+$('camere').addEventListener('click', function(e){ var d = e.target.dataset.del; if (d !== undefined){ stare.camere.splice(+d, 1); randCamere(); } });
+$('addCam').onclick = function(){ stare.camere.push(camNoua('dormitor')); randCamere(); };
+$('exemplu').onclick = function(){
+  stare.camere = [['intrare',3,2],['hol',4,4],['living',17,6],['dormitor',12,9],['bucatarie',7.5,5],['baie',4,4],['balcon',3,8]].map(function(x){
+    return umple({ id:'c'+(++uid), t:x[0], A:x[1], dist:x[2], nivel:0, ded:{} }); });
+  stare.camere[5].ded = { boiler: 2000, msr: 2200 };
+  $('numeP').value = 'Beispiel · 2-Zimmer-Wohnung'; $('tipL').value = 'ap'; $('col').value = 12; $('ww').value = 'auto'; $('scol').value = '0'; $('ddr').value = '2grupe';
+  $('oCamera').checked = false; randCamere();
+};
+
+function wort(n, eins, viele){ return n + ' ' + (n === 1 ? eins : viele); }
+var AJUST = [];
+function intrare(){
+  var cams = stare.camere; if (!cams.length) throw new Error('Füge mindestens einen Raum hinzu.');
+  var camera = $('oCamera').checked, lin = +$('col').value || 0;
+  if (!camera && !(lin > 0)) throw new Error('Trage die Länge der Zuleitung vom Zähler zum Verteiler ein (m).');
+  var pts = [], arie = 0, nume = {}, cnt = {}; AJUST = []; DESC_D = {};
+  cams.forEach(function(c){ var n = TIP[c.t][0]; nume[n] = (nume[n]||0) + 1; });
+  cams.forEach(function(c){
+    var n = TIP[c.t][0]; if (nume[n] > 1){ cnt[n] = (cnt[n]||0) + 1; n = n + ' ' + cnt[n]; }
+    if (TIP[c.t][1] !== 'ext') arie += +c.A || 0;     // Außenbereich zählt nicht zur Wohnfläche
+    var base = { inc:c.id, zona:TIP[c.t][1], nivel:+c.nivel, numeInc:n, nume:'', p:0, cosfi:1 };
+    function add(tip, extra){ pts.push(Object.assign({}, base, {tip:tip, lung:M.traseu(+c.dist||0, tip)}, extra||{})); }
+    // Mindestwerte der Norm je Raum (gleiche Regeln wie im Handbuch); bei Arbeiten in nur einem Raum gilt genau, was eingetragen ist
+    var l0 = +c.lampi || 0, p0 = +c.prize || 0, b0 = +c.blat || 0, w0 = +c.aplice || 0;
+    var pm = M.prizeMinime(n, p0, b0, l0, w0, +c.A || 0, +c.len || flurLen(+c.A || 0), camera), et = ETI[c.t] + n.slice(TIP[c.t][0].length), er = [];
+    if (pm[0] > p0) er.push(wort(pm[0] + pm[1], 'Steckdose', 'Steckdosen'));
+    if (pm[2] > l0) er.push(wort(pm[2] + w0, 'Leuchte', 'Leuchten'));
+    if (er.length) AJUST.push(et + ': ' + er.join(', '));
+    for (var k=0;k<pm[2];k++) add('L'); for (k=0;k<w0;k++) add('A');
+    for (k=0;k<pm[0];k++) add('P'); for (k=0;k<pm[1];k++) add('PB');
+    APARATE.forEach(function(a){ if (c.ded[a[0]] !== undefined){ var dn = a[1] + (a[0]==='ac' ? ' ' + n.toLowerCase() : '');
+      DESC_D[dn] = APA[a[0]] + (a[0]==='ac' ? ' ' + et : ''); add('D', {nume: dn, p: +c.ded[a[0]] || a[2], cosfi: a[3]}); } });
+    if (pm[2] + w0 > 0){ add(c.sw); if (c.sw === 'SC') add('SC'); }
+  });
+  var ww = $('ww').value;
+  return { cod: $('numeP').value || 'Projekt', tip: $('tipL').value, coloana_m: camera ? 0 : lin, ddr_mod: $('ddr').value, s_col_min: +$('scol').value || 0,
+           apa_calda: ww === 'auto' ? undefined : ww === 'ja', arie_m2: arie, n_incaperi: cams.length, puncte: pts };
+}
+
+var TIPC = { iluminat:'Licht', prize:'Steckdosen', dedicat:'eigener Stromkreis' };
+function randRezultat(L){
+  var r = M.proiect(L), m = M.materiale(r), camera = L.coloana_m === 0;
+  ultim = { L: L, cams: JSON.parse(JSON.stringify(stare.camere)), set: setari() };
+  var art = function(k){ return ' <span class="art">'+ART[k]+'</span>'; };
+  var h = '<h2>'+esc(L.cod)+'</h2>';
+  h += '<div class="kpi">'+
+    '<div><b>'+f(r.pi/1000,1)+' kW</b><span>Installierte Leistung P<sub>i</sub>, für die Aufteilung der Stromkreise</span></div>'+
+    (camera ? '' : '<div><b>'+g(r.pa/1000,1)+' kVA</b><span>Bemessungsleistung, Warmwasser '+(r.cald?'elektrisch':'nicht elektrisch')+'</span></div>'+
+    '<div><b>Drehstrom</b><span>I<sub>c</sub> = '+f(r.ic,1)+' A je Außenleiter</span></div>'+
+    '<div><b>'+r.In_g+' A · '+g(r.s_col,1)+' mm²</b><span>SLS im Zählerschrank · Zuleitung (ΔU '+f(r.du_col,2)+' %)</span></div>'+
+    '<div><b>'+m.tablou+' TE</b><span>Verteiler: '+m.module+' TE belegt, mit 20 % Reserve '+Math.ceil(m.module*1.2)+' TE, Mindestgröße '+(L.tip==='garsoniera'?36:48)+' TE</span></div>')+
+    '<div><b>'+wort(r.circuite.length,'Stromkreis','Stromkreise')+'</b><span>'+(camera ? 'FI-Schutz 30 mA, Typ A' :
+      [r.n_ddr ? r.n_ddr+' FI' : '', r.circuite.some(function(c){ return c.ddr==='RCBO'; }) ? 'FI/LS' : ''].filter(Boolean).join(' und ')+' 30 mA, Typ A')+'</span></div></div>';
+  if (!camera) h += '<p class="hint">Licht und Steckdosen: '+wort(r.circ_lp,'Stromkreis','Stromkreise')+', mindestens '+r.circ_min+' bei '+f(L.arie_m2,0)+' m² Wohnfläche'+art('kreis')+'.</p>';
+  if (AJUST.length) h += '<p class="hint">Bis zum Minimum je Raum ergänzt'+art('raum')+': '+esc(AJUST.join(' · '))+'.</p>';
+  if (!camera) h += '<p class="hint">Aufteilung auf die Außenleiter: '+Object.keys(r.faze).map(function(k){ return k+'\u00a0'+f(r.faze[k]/1000,1)+'\u00a0kW'; }).join(' · ')+'</p>';
+  var mariti = r.circuite.filter(function(c){ return (c.tip === 'iluminat' && c.s >= 4) || (c.tip === 'prize' && c.s >= 6); });
+  if (mariti.length && !camera) h += '<div class="warn"><b>Achtung:</b> Auf der Zuleitung fallen schon '+f(r.du_col,2)+' % der Spannung ab. '+(mariti.length===1?'Stromkreis ':'Die Stromkreise ')+mariti.map(function(c){ return c.nr; }).join(', ')+
+    (mariti.length===1?' braucht':' brauchen')+' dadurch '+(mariti.length===1?'eine dicke Leitung':'dicke Leitungen')+' ('+mariti.map(function(c){ return g(c.s,1); }).join(', ')+' mm²), die sich an Schaltern und Steckdosen schlecht anschließen '+(mariti.length===1?'lässt':'lassen')+'.'+
+    (r.s_col < 25 ? '<span class="noprint"> Meist ist eine stärkere Zuleitung besser: Stelle im Projekt „Querschnitt der Zuleitung“ auf „Mindestens 25 mm²“ und rechne neu.</span>' : '')+'</div>';
+  h += '<h2>Die Stromkreise</h2>';
+  r.circuite.forEach(function(c){
+    var mare = c.s > c.s0;
+    h += '<div class="circ"><div class="t"><span><span class="nr">'+c.nr+'</span>'+esc(desc(c.descriere))+'</span><span>'+f(c.p_inst/1000,1)+' kW</span></div>'+
+      '<div class="tags"><span>'+TIPC[c.tip]+' · '+wort(c.puncte.length,'Punkt','Punkte')+'</span><span>I<sub>c</sub> '+f(c.ic,1)+' A</span>'+
+      '<span><b>LS '+(c.trif?'3-polig ':'B')+c.In+(c.trif?' A':'')+'</b></span><span class="'+(mare?'up':'')+'"><b>NYM-J '+(c.trif?5:3)+'×'+g(c.s,1)+' mm²</b>'+(mare?' (größer wegen ΔU)':'')+'</span>'+
+      '<span>'+esc(fiEt(c.ddr))+'</span><span>'+c.faza+'</span>'+
+      '<span class="'+(c.du_tot<=c.limita?'ok':'up')+'">ΔU '+f(c.du_tot,2)+' % (max. '+f(c.limita,0)+' %)</span><span>≈ '+f(c.cablu_m,0)+' m Leitung</span></div></div>';
+  });
+  h += '<h2>Materialliste</h2><table><tr><th>Material</th><th class="r">Menge</th></tr>'+
+    m.materiale.map(function(x){ return '<tr><td>'+esc(x[0])+'</td><td class="r">'+x[2]+' '+x[1]+'</td></tr>'; }).join('')+'</table>';
+  if (m.fi_fehlt) h += '<p class="hint">Dazu '+(m.fi_fehlt>1?'kommen':'kommt')+' für die Drehstromgeräte: '+m.fi_fehlt+' FI-Schutzschalter 4-polig '+r.ddr_in+' A, 30 mA, Typ A (im Verteiler schon mitgezählt).</p>';
+  h += '<h2>Die verwendeten Regeln</h2><table>'+[
+    ['I<sub>c</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>: Der Nennstrom des LS-Schalters liegt zwischen dem Betriebsstrom und der Strombelastbarkeit der Leitung', ART.ic],
+    ['Bemessungsleistung der Wohnung: 14,5 kVA ohne, 34 kVA mit elektrischer Warmwasserbereitung; immer Drehstrom', ART.lei],
+    ['Zuleitung 16 mm² (trägt 63 A), SLS-Schalter 35 A oder 50 A im Zählerschrank', ART.sect],
+    ['Spannungsfall: höchstens 3 % vom Zähler bis zum Verbraucher, für alle Stromkreise', ART.du],
+    ['Mindestzahl der Stromkreise für Licht und Steckdosen nach Wohnfläche: 3 bis 7', ART.kreis],
+    ['Mindestzahl der Leuchten und Steckdosen je Raum; Großgeräte mit eigenem Stromkreis', ART.raum],
+    ['Alle Stromkreise mit FI-Schutz 30 mA: mindestens 2 FI, höchstens 6 einphasige Stromkreise je FI, oder FI/LS je Stromkreis', ART.fi],
+    ['FI immer Typ A', ART.typ], ['Überspannungsschutz (SPD) Typ 2 in jedem Verteiler', ART.spd],
+    ['Gleichmäßige Aufteilung auf L1, L2 und L3; Geräte ab 4,6 kVA mit Drehstrom', ART.phase],
+    ['Annahmen des Handbuchs: Licht B10 / 1,5 mm², höchstens 12 Leuchten je Stromkreis; Steckdosen B16 / 2,5 mm², höchstens 10 je Stromkreis', '']
+  ].map(function(x){ return '<tr><td>'+x[0]+'</td><td class="r">'+(x[1] ? '<span class="art">'+x[1]+'</span>' : '')+'</td></tr>'; }).join('')+'</table>';
+  h += '<div class="warn"><b>Rechenannahmen:</b> 100 W je Leuchte, 200 W je Steckdose, Kupferleitung im Rohr in der Wand (Verlegeart B1). Die Längen sind aus den eingetragenen Entfernungen geschätzt. '+
+    'Orientierungsmodell nach DIN VDE 0100 und DIN 18015: vor Ort anpassen und von einem eingetragenen Elektroinstallateur prüfen lassen.</div>';
+  h += '<div class="noprint"><button class="btn p" id="salv">Auf dem Handy speichern</button><button class="btn s" onclick="window.print()">Als PDF exportieren / drucken</button></div>';
+  $('tab-rezultat').innerHTML = h;
+  $('salv').onclick = salveaza;
+}
+var SET = ['numeP','scol','tipL','ww','col','ddr','oCamera'];
+function setari(){ var s = {}; SET.forEach(function(k){ var el = $(k); s[k] = el.type === 'checkbox' ? el.checked : el.value; }); return s; }
+$('calc').onclick = function(){
+  $('eroare').classList.add('hide');
+  try { randRezultat(intrare()); arata('rezultat'); }
+  catch (x) { $('eroare').textContent = x.message; $('eroare').classList.remove('hide'); }
+};
+
+// ---- Gespeichert (localStorage) ----
+var KEY = 'de-elektro-rechner-projekte', KEY_C = 'de-elektro-rechner-haeuser';
+function citeste(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function salveaza(){ var l = citeste(); l.unshift({ nume: ultim.L.cod, data: new Date().toISOString().slice(0,10), cams: ultim.cams, set: ultim.set });
+  try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 50))); this.textContent = 'Gespeichert ✓'; }
+  catch(e){ this.textContent = 'Speichern nicht möglich: Exportiere das Projekt als PDF'; } }
+function randSalvate(){ var l = citeste();
+  $('lista').innerHTML = l.length ? l.map(function(p, i){ return '<div class="card saved"><div><b>'+esc(p.nume)+'</b><br><span class="hint">'+p.data.split('-').reverse().join('.')+' · '+wort(p.cams.length,'Raum','Räume')+'</span></div>'+
+    '<div><button class="x" style="color:var(--blue)" data-load="'+i+'">Öffnen</button> <button class="x" data-rm="'+i+'">Löschen</button></div></div>'; }).join('') : '<p class="hint">Du hast noch kein Projekt gespeichert.</p>'; }
+$('lista').addEventListener('click', function(e){ var l = citeste();
+  if (e.target.dataset.rm !== undefined){ l.splice(+e.target.dataset.rm, 1); localStorage.setItem(KEY, JSON.stringify(l)); randSalvate(); }
+  if (e.target.dataset.load !== undefined) incarca(l[+e.target.dataset.load]); });
+function incarca(p){ stare.camere = JSON.parse(JSON.stringify(p.cams)).map(function(c){ c.id = 'c' + (++uid); return c; });
+  SET.forEach(function(k){ var el = $(k), v = p.set[k]; if (v === undefined) return; if (el.type === 'checkbox') el.checked = v; else el.value = v; });
+  randCamere(); arata('intrare'); }
+function randCase(){ var C = window.CASE_MANUAL || [];
+  $('caseLista').innerHTML = C.map(function(p, i){ return '<div class="card saved"><div><b>'+esc(p.cod)+'</b> · '+esc(p.nume)+'<br><span class="hint">'+wort(p.cams.length,'Raum','Räume')+'</span></div>'+
+    '<div><button class="x" style="color:var(--blue)" data-caz="'+i+'">Öffnen</button></div></div>'; }).join(''); }
+$('caseLista').addEventListener('click', function(e){ var i = e.target.dataset.caz; if (i !== undefined) incarca(window.CASE_MANUAL[+i]); });
+window.Rechner = { incarca: incarca, intrare: function(){ return intrare(); } };
+
+// ---- Schnellrechner ----
+$('rCalc').onclick = function(){
+  var P = +$('rP').value, cf = +$('rCos').value || 1, L = +$('rL').value, dc = +String($('rCol').value).replace(',', '.');
+  try {
+    if (!(P > 0) || !(L > 0)) throw new Error('Trage Leistung und Länge ein.');
+    var r = M.circuit(P, cf, L, dc), zu = r.du_tot > r.limita;
+    $('rOut').innerHTML = '<div class="card"><h3>'+esc($('rNume').value)+'</h3>'+
+      '<div class="formula">I<sub>c</sub> = P / ('+(r.tri?'√3 · ':'')+'U · cos φ) = '+mil(P)+' / ('+(r.tri?'√3 · 400':'230')+' · '+g(cf,2)+') = <b>'+f(r.ic,1)+' A</b></div>'+
+      '<p>I<sub>c</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> <span class="art">'+ART.ic+'</span>: LS-Schalter <b>'+r.In+' A</b>, Leitung <b>'+g(r.s0,1)+' mm²</b> (eigener Stromkreis: mindestens 16 A und 2,5 mm²'+(r.tri?'; ab 4,6 kVA Drehstrom':'')+').</p>'+
+      '<div class="formula">ΔU = '+(r.tri?'√3':'2')+' · L · I<sub>c</sub> · ρ / (S · '+(r.tri?400:230)+') · 100 = <b>'+f(r.du0,2)+' %</b></div>'+
+      '<p>Mit '+f(dc,1)+' % auf der Zuleitung: <b>'+f(r.du0+dc,2)+' %</b>'+(r.s!==r.s0?', über 3 %. Der Querschnitt steigt auf <b>'+g(r.s,1)+' mm²</b> → '+f(r.du_tot,2)+' %':' (höchstens 3 % <span class="art">'+ART.du+'</span>)')+'.'+
+      (zu?' <b>Das ist immer noch über 3 %:</b> Verkürze den Weg oder setze einen Unterverteiler näher ans Gerät.':'')+'</p>'+
+      '<div class="tags"><span class="ok"><b>LS-Schalter '+(r.tri?'3-polig '+r.In+' A':'B'+r.In+', 1-polig')+'</b></span><span class="'+(zu?'up':'ok')+'"><b>NYM-J '+(r.tri?5:3)+'×'+g(r.s,1)+' mm²</b></span><span>FI 30 mA, Typ A</span><span>≈ '+r.cablu+' m Leitung</span></div></div>';
+  } catch (x) { $('rOut').innerHTML = '<p class="warn">'+esc(x.message)+'</p>'; }
+};
+
+function arata(t){ ['intrare','rezultat','rapid','salvate','case'].forEach(function(k){ $('tab-'+k).classList.toggle('hide', k !== t); });
+  document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === t); });
+  if (t === 'salvate') randSalvate(); if (t === 'case') randCase(); window.scrollTo(0, 0); }
+document.querySelectorAll('nav button').forEach(function(b){ b.onclick = function(){ arata(b.dataset.tab); }; });
+stare.camere = [camNoua('living'), camNoua('dormitor'), camNoua('bucatarie'), camNoua('baie')]; randCamere();
+// Häuser aus dem Handbuch: Der Link in der Anleitung endet auf #haeuser-aus-dem-handbuch; danach bleibt der Reiter im Menü
+var HASH = '#haeuser-aus-dem-handbuch';
+function deblocheaza(){ if (location.hash === HASH){ try { localStorage.setItem(KEY_C, '1'); } catch(e){} }
+  var on = location.hash === HASH; try { on = on || localStorage.getItem(KEY_C) === '1'; } catch(e){}
+  if (on && !document.querySelector('nav button[data-tab=case]')){ var b = document.createElement('button'); b.dataset.tab = 'case'; b.textContent = 'Häuser';
+    b.onclick = function(){ arata('case'); }; document.querySelector('nav').appendChild(b); }
+  if (location.hash === HASH) arata('case'); }
+deblocheaza(); window.addEventListener('hashchange', deblocheaza);
+// Bilder für die Anleitung: ?demo=exemplu öffnet das berechnete Beispiel, ?demo=rapid den Schnellrechner
+var demo = (location.search.match(/demo=(\w+)/) || [])[1];
+if (demo === 'exemplu'){ $('exemplu').click(); $('calc').click(); }
+if (demo === 'rapid'){ arata('rapid'); $('rCalc').click(); }
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>
